@@ -196,22 +196,6 @@ const Contact = () => {
               </div>
             </div>
           </FadeIn>
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`w-14 h-14 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-muted-foreground hover:text-white transition-all duration-300 ${social.color}`}
-                      aria-label={social.label}
-                      whileHover={{ scale: 1.1, y: -5 }}
-                      whileTap={{ scale: 0.95 }}
-                    >
-                      <social.icon className="h-6 w-6" />
-                    </motion.a>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </FadeIn>
 
           {/* Contact Form */}
           <FadeIn direction="left" delay={0.1}>
