@@ -1,129 +1,40 @@
 import { useState } from "react";
-import { ExternalLink, Globe, Server, Cloud, Code2, Database, Layout, Github, Download, Sparkles } from "lucide-react";
+import { 
+  ExternalLink, 
+  Github, 
+  Download, 
+  Sparkles, 
+  Lock, 
+  Layers, 
+  Users, 
+  ShoppingBag, 
+  FileText, 
+  ShieldCheck,
+  Server,
+  Database,
+  Layout,
+  Globe,
+  Cloud,
+  Code2
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion";
+import { FadeIn } from "@/components/ui/motion";
 import GlassCard from "@/components/ui/GlassCard";
 import { motion, AnimatePresence } from "framer-motion";
+import { portfolioData, Project } from "@/data/portfolio";
 
-const projects = [
-  {
-    title: "Unnathi CNC Industry",
-    subtitle: "Full Stack Web Application for Inquiry Automation",
-    date: "Jan 2026 – Apr 2026",
-    technologies: ["React.js", "Node.js", "Express.js", "REST APIs", "TypeScript", "MySQL", "SMTP"],
-    category: "Full Stack Automation",
-    filterCategory: "Full Stack & SaaS",
-    icon: Server,
-    gradient: "from-violet-500 to-indigo-600",
-    glowColor: "rgba(139,92,246,0.5)",
-    link: "https://unnathicnc.com/",
-    image: "/project_photo/unnathi.png",
-    description: [
-      "Built a full-stack inquiry automation platform to streamline client communication and workflow management.",
-      "Developed scalable REST APIs, JWT-based authentication workflows, and MySQL database integrations for efficient inquiry handling and data management.",
-      "Integrated SMTP-based automated communication workflows and responsive frontend dashboards for operational efficiency."
-    ]
-  },
-  {
-    title: "Karunadu LED & Lighting",
-    subtitle: "E-commerce Product Inquiry Platform",
-    date: "Nov 2025 – Jan 2026",
-    technologies: ["React.js", "Node.js", "TypeScript", "REST APIs", "SMTP", "GitHub", "Hostinger"],
-    category: "E-Commerce",
-    filterCategory: "E-Commerce & FinTech",
-    icon: Layout,
-    gradient: "from-cyan-500 to-blue-600",
-    glowColor: "rgba(6,182,212,0.5)",
-    link: "https://www.karunaduled.in/",
-    image: "/project_photo/karunaduled.png",
-    description: [
-      "Developed a full-stack e-commerce platform enabling customers to send product inquiries through automated email workflows.",
-      "Built responsive frontend interfaces and scalable backend APIs for smooth customer interaction and inquiry handling.",
-      "Integrated SMTP services using Nodemailer and managed deployment workflows using GitHub and Hostinger."
-    ]
-  },
-  {
-    title: "Dental Clinic Management System",
-    subtitle: "Appointment Management System",
-    date: "Feb 2026 – Apr 2026",
-    technologies: ["React.js", "Node.js", "Express.js", "TypeScript", "REST APIs", "MySQL", "SMTP"],
-    category: "Healthcare SaaS",
-    filterCategory: "Full Stack & SaaS",
-    icon: Database,
-    gradient: "from-fuchsia-500 to-pink-600",
-    glowColor: "rgba(217,70,239,0.5)",
-    link: "https://aradhyanextgenlabs.online/",
-    image: "/project_photo/dental.png",
-    description: [
-      "Developed a clinic management platform supporting appointment scheduling, patient management, and inquiry systems.",
-      "Built secure REST APIs, API security workflows, and integrated MySQL databases for scalable appointment and patient record management.",
-      "Designed responsive frontend dashboards and communication workflows to improve clinic administration efficiency."
-    ]
-  },
-  {
-    title: "Galaxy Power Solar",
-    subtitle: "Business Website with SEO Optimization",
-    date: "Dec 2025 – Jan 2026",
-    technologies: ["React.js", "TypeScript", "Node.js", "Express.js", "SMTP", "SEO", "Hostinger"],
-    category: "Corporate Platform",
-    filterCategory: "Enterprise & Corporate",
-    icon: Globe,
-    gradient: "from-emerald-400 to-teal-500",
-    glowColor: "rgba(52,211,153,0.5)",
-    link: "https://www.galaxypowersolar.in/",
-    image: "/project_photo/galaxypowersolar.png",
-    description: [
-      "Designed and developed a responsive business website with modern UI components and scalable frontend architecture.",
-      "Implemented SEO optimization strategies to improve website visibility, accessibility, and performance.",
-      "Developed backend integrations and managed deployment workflows using Hostinger hosting infrastructure."
-    ]
-  },
-  {
-    title: "Aradhya NextGen",
-    subtitle: "Corporate Website & Live Deployment",
-    date: "Dec 2025 – Feb 2026",
-    technologies: ["React.js", "Node.js", "Express.js", "TypeScript", "SMTP", "GitHub", "Hostinger"],
-    category: "Enterprise Web",
-    filterCategory: "Enterprise & Corporate",
-    icon: Cloud,
-    gradient: "from-blue-400 to-indigo-500",
-    glowColor: "rgba(96,165,250,0.5)",
-    link: "https://aradhyanextgen.com/",
-    image: "/project_photo/aradhyanextgen.png",
-    description: [
-      "Developed and deployed the official corporate website for Aradhya NextGen with responsive design architecture.",
-      "Built scalable frontend modules, API integrations, state management workflows, and responsive UI systems to support business workflows and optimized user experience.",
-      "Managed version control, deployment pipelines, and hosting environments using GitHub and Hostinger."
-    ]
-  },
-  {
-    title: "Hrithik Chit",
-    subtitle: "Digital Chit Fund Management Platform",
-    date: "Apr 2026 – May 2026",
-    technologies: ["React.js", "Node.js", "Express.js", "TypeScript", "SMTP", "SEO", "Hostinger"],
-    category: "FinTech",
-    filterCategory: "E-Commerce & FinTech",
-    icon: Code2,
-    gradient: "from-violet-400 to-purple-600",
-    glowColor: "rgba(167,139,250,0.5)",
-    link: "https://www.hrithikchit.com/",
-    image: "/project_photo/hrithikchit.png",
-    description: [
-      "Developed a digital chit fund management platform with scalable frontend and backend systems for business operations.",
-      "Built responsive UI components and backend integrations to manage customer interactions and workflow automation.",
-      "Implemented SEO optimization, communication workflows, and deployment processes using modern hosting infrastructure."
-    ]
-  },
-];
+const subProjectIcons = [Users, Users, Users, FileText, ShoppingBag];
 
 const categories = ["All", "Full Stack & SaaS", "E-Commerce & FinTech", "Enterprise & Corporate"];
 
 const Projects = () => {
   const [activeCategory, setActiveCategory] = useState("All");
 
+  const projects = portfolioData.projects;
+
   const filteredProjects = activeCategory === "All"
     ? projects
-    : projects.filter(p => p.filterCategory === activeCategory);
+    : projects.filter(p => p.filterCategory === activeCategory || (p.featured && (activeCategory === "Full Stack & SaaS" || activeCategory === "Enterprise & Corporate")));
 
   return (
     <section id="projects" className="section bg-background relative overflow-hidden py-32">
@@ -157,7 +68,7 @@ const Projects = () => {
             Projects & <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">Applications</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            A showcase of production-ready web applications, business platforms, and scalable digital solutions.
+            A showcase of production-ready enterprise systems, full-stack web platforms, and scalable digital solutions.
           </p>
         </FadeIn>
 
@@ -190,93 +101,215 @@ const Projects = () => {
         {/* Projects Grid Container with AnimatePresence */}
         <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 min-h-[500px]">
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
-              <motion.div
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.4 }}
-                key={project.title}
-                className="h-full"
-              >
-                <motion.div
-                  whileHover={{ y: -8 }}
-                  className="h-full"
-                >
-                  <GlassCard 
-                    className="h-full flex flex-col p-0 overflow-hidden border border-white/10 bg-white/[0.02] group hover:border-cyan-500/20 hover:shadow-[0_0_30px_rgba(8,145,178,0.05)] transition-all duration-300"
+            {filteredProjects.map((project: Project) => {
+              if (project.featured && project.subProjects) {
+                // Featured Card (spans full width across columns)
+                return (
+                  <motion.div
+                    layout
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ duration: 0.4 }}
+                    key={project.title}
+                    className="md:col-span-2 lg:col-span-3"
                   >
-                    {/* Card Header Image */}
-                    <div className="h-48 w-full relative overflow-hidden">
-                      <img 
-                        src={project.image} 
-                        alt={project.title} 
-                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
-                      />
-                      {/* Dark gradient overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/25 to-transparent pointer-events-none" />
-                      
-                      {/* Floating Icon Over Image */}
-                      <div className={`absolute top-4 right-4 w-10 h-10 rounded-xl bg-gradient-to-br ${project.gradient} shadow-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0`}>
-                        <project.icon className="w-5 h-5 text-white" />
-                      </div>
-                    </div>
+                    <GlassCard className="p-6 md:p-10 border border-violet-500/30 bg-gradient-to-br from-violet-950/20 via-background/60 to-cyan-950/20 relative overflow-hidden group hover:border-cyan-500/40 hover:shadow-[0_0_40px_rgba(124,58,237,0.15)] transition-all duration-500">
+                      {/* Decorative ambient gradients */}
+                      <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-violet-500/10 to-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+                      <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-violet-600/10 rounded-full blur-3xl pointer-events-none" />
 
-                    {/* Content */}
-                    <div className="p-6 md:p-8 flex flex-col flex-grow relative z-10 bg-background/50 backdrop-blur-sm group-hover:bg-background/80 transition-colors">
-                      <div className="mb-4 flex-grow">
-                        <div className="flex justify-between items-center gap-2 mb-2">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block">
-                            {project.category}
-                          </span>
-                          <span className="text-[9px] font-bold text-cyan-300 bg-cyan-500/10 px-2.5 py-0.5 rounded-full border border-cyan-500/25 whitespace-nowrap">
+                      <div className="relative z-10">
+                        {/* Featured Header */}
+                        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+                          <div className="flex flex-wrap items-center gap-3">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-violet-600 to-cyan-600 text-white shadow-[0_0_15px_rgba(124,58,237,0.4)]">
+                              <Sparkles className="w-3.5 h-3.5" />
+                              Featured In-House Architecture
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-cyan-300">
+                              <Lock className="w-3 h-3 text-cyan-400" />
+                              Private Enterprise System
+                            </span>
+                          </div>
+                          <span className="text-xs font-bold text-cyan-300 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/25 whitespace-nowrap">
                             {project.date}
                           </span>
                         </div>
-                        <h3 className="font-heading text-xl font-bold text-foreground group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-violet-400 group-hover:to-cyan-400 transition-all mb-2">
-                          {project.title}
-                        </h3>
-                        <p className="text-xs font-semibold text-muted-foreground leading-relaxed mb-4">
-                          {project.subtitle}
-                        </p>
-                        
-                        {/* Detailed Bullet Points */}
-                        <ul className="space-y-2 mt-4 mb-6">
+
+                        {/* Title & Subtitle */}
+                        <div className="mb-6">
+                          <h3 className="font-heading text-2xl md:text-3xl font-bold text-foreground group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-violet-300 via-fuchsia-300 to-cyan-300 transition-all mb-2">
+                            {project.title}
+                          </h3>
+                          <p className="text-sm md:text-base font-semibold text-muted-foreground">
+                            {project.subtitle}
+                          </p>
+                        </div>
+
+                        {/* High-level Architecture Description */}
+                        <ul className="space-y-2 mb-8 max-w-4xl">
                           {project.description.map((bullet, idx) => (
-                            <li key={idx} className="flex items-start text-xs text-muted-foreground/90 leading-relaxed">
-                              <span className="w-1 h-1 rounded-full bg-cyan-400 mt-1.5 mr-2 flex-shrink-0 shadow-[0_0_4px_rgba(34,211,238,0.5)]" />
+                            <li key={idx} className="flex items-start text-sm text-muted-foreground/90 leading-relaxed">
+                              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 mr-3 flex-shrink-0 shadow-[0_0_5px_rgba(34,211,238,0.6)]" />
                               <span>{bullet}</span>
                             </li>
                           ))}
                         </ul>
+
+                        {/* Sub-projects 5 Cards Grid */}
+                        <div className="mb-8">
+                          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-4 flex items-center gap-2">
+                            <Layers className="w-4 h-4 text-violet-400" />
+                            Core Enterprise Modules (5 Systems Built from Scratch)
+                          </p>
+                          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                            {project.subProjects.map((sub, idx) => (
+                              <div
+                                key={sub.title}
+                                className="p-4 rounded-xl bg-white/[0.03] border border-white/10 hover:border-violet-500/40 hover:bg-white/[0.06] transition-all flex flex-col justify-between group/sub"
+                              >
+                                <div>
+                                  <div className="flex items-center justify-between mb-2">
+                                    <h4 className="font-heading font-bold text-foreground text-sm group-hover/sub:text-cyan-300 transition-colors">
+                                      {sub.title}
+                                    </h4>
+                                    <span className="text-[9px] font-semibold uppercase px-2 py-0.5 rounded bg-violet-500/10 text-violet-300 border border-violet-500/20">
+                                      {sub.tag}
+                                    </span>
+                                  </div>
+                                  <p className="text-xs text-muted-foreground/85 leading-relaxed">
+                                    {sub.description}
+                                  </p>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+
+                        {/* Technologies */}
+                        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10">
+                          <div className="flex flex-wrap gap-2">
+                            {project.technologies.map((tech) => (
+                              <span
+                                key={tech}
+                                className="px-3 py-1 bg-white/5 border border-white/10 text-gray-300 text-xs font-semibold tracking-wide rounded-md hover:border-cyan-500/30 hover:text-cyan-200 transition-colors"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+
+                          <div className="inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground bg-white/[0.03] border border-white/10 px-4 py-2 rounded-xl">
+                            <ShieldCheck className="w-4 h-4 text-cyan-400" />
+                            <span>Internal Enterprise Architecture (Confidential / No Public Demo)</span>
+                          </div>
+                        </div>
+                      </div>
+                    </GlassCard>
+                  </motion.div>
+                );
+              }
+
+              // Standard Project Card
+              return (
+                <motion.div
+                  layout
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.4 }}
+                  key={project.title}
+                  className="h-full"
+                >
+                  <motion.div whileHover={{ y: -8 }} className="h-full">
+                    <GlassCard 
+                      className="h-full flex flex-col p-0 overflow-hidden border border-white/10 bg-white/[0.02] group hover:border-cyan-500/20 hover:shadow-[0_0_30px_rgba(8,145,178,0.05)] transition-all duration-300"
+                    >
+                      {/* Card Header Image */}
+                      <div className="h-48 w-full relative overflow-hidden bg-background/80">
+                        {project.image ? (
+                          <img 
+                            src={project.image} 
+                            alt={project.title} 
+                            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-violet-900/20 to-cyan-900/20">
+                            <Layers className="w-12 h-12 text-muted-foreground/40" />
+                          </div>
+                        )}
+                        {/* Dark gradient overlay */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/25 to-transparent pointer-events-none" />
+                        
+                        {/* Floating Icon Over Image */}
+                        <div className={`absolute top-4 right-4 w-10 h-10 rounded-xl bg-gradient-to-br ${project.gradient} shadow-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0`}>
+                          <Sparkles className="w-5 h-5 text-white" />
+                        </div>
                       </div>
 
-                      <div className="flex flex-wrap gap-2 mt-auto pt-6 mb-6 border-t border-white/5">
-                        {project.technologies.map((tech) => (
-                          <span
-                            key={tech}
-                            className="px-2.5 py-1 bg-white/5 border border-white/10 text-gray-300 text-[10px] font-semibold tracking-wide uppercase rounded-md group-hover:border-cyan-500/30 group-hover:text-cyan-100 transition-colors"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
+                      {/* Content */}
+                      <div className="p-6 md:p-8 flex flex-col flex-grow relative z-10 bg-background/50 backdrop-blur-sm group-hover:bg-background/80 transition-colors">
+                        <div className="mb-4 flex-grow">
+                          <div className="flex justify-between items-center gap-2 mb-2">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground block">
+                              {project.category}
+                            </span>
+                            <span className="text-[9px] font-bold text-cyan-300 bg-cyan-500/10 px-2.5 py-0.5 rounded-full border border-cyan-500/25 whitespace-nowrap">
+                              {project.date}
+                            </span>
+                          </div>
+                          <h3 className="font-heading text-xl font-bold text-foreground group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-violet-400 group-hover:to-cyan-400 transition-all mb-2">
+                            {project.title}
+                          </h3>
+                          <p className="text-xs font-semibold text-muted-foreground leading-relaxed mb-4">
+                            {project.subtitle}
+                          </p>
+                          
+                          {/* Detailed Bullet Points */}
+                          <ul className="space-y-2 mt-4 mb-6">
+                            {project.description.map((bullet, idx) => (
+                              <li key={idx} className="flex items-start text-xs text-muted-foreground/90 leading-relaxed">
+                                <span className="w-1 h-1 rounded-full bg-cyan-400 mt-1.5 mr-2 flex-shrink-0 shadow-[0_0_4px_rgba(34,211,238,0.5)]" />
+                                <span>{bullet}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
 
-                      {/* Action Buttons */}
-                      <div className="flex items-center gap-3 mt-auto">
-                        <Button variant="default" size="sm" asChild className="w-full bg-cyan-600 hover:bg-cyan-500 text-white shadow-[0_0_15px_rgba(8,145,178,0.3)] transition-all">
-                          <a href={project.link} target="_blank" rel="noopener noreferrer">
-                            <ExternalLink className="mr-2 h-4 w-4" />
-                            View Live Demo
-                          </a>
-                        </Button>
+                        <div className="flex flex-wrap gap-2 mt-auto pt-6 mb-6 border-t border-white/5">
+                          {project.technologies.map((tech) => (
+                            <span
+                              key={tech}
+                              className="px-2.5 py-1 bg-white/5 border border-white/10 text-gray-300 text-[10px] font-semibold tracking-wide uppercase rounded-md group-hover:border-cyan-500/30 group-hover:text-cyan-100 transition-colors"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+
+                        {/* Action Buttons */}
+                        <div className="flex items-center gap-3 mt-auto">
+                          {project.link ? (
+                            <Button variant="default" size="sm" asChild className="w-full bg-cyan-600 hover:bg-cyan-500 text-white shadow-[0_0_15px_rgba(8,145,178,0.3)] transition-all">
+                              <a href={project.link} target="_blank" rel="noopener noreferrer">
+                                <ExternalLink className="mr-2 h-4 w-4" />
+                                View Live Demo
+                              </a>
+                            </Button>
+                          ) : (
+                            <div className="w-full py-2 px-3 text-center text-xs font-semibold text-muted-foreground bg-white/5 rounded-lg border border-white/10 flex items-center justify-center gap-1.5">
+                              <Lock className="w-3.5 h-3.5 text-cyan-400" />
+                              <span>Internal System</span>
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  </GlassCard>
+                    </GlassCard>
+                  </motion.div>
                 </motion.div>
-              </motion.div>
-            ))}
+              );
+            })}
           </AnimatePresence>
         </motion.div>
 
@@ -298,13 +331,13 @@ const Projects = () => {
                   Interested in my detailed <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400">Technical Expertise</span>?
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Download my complete, printer-friendly PDF resume to review my academic credentials, professional internships, certifications, and technical stack.
+                  Download my complete, printer-friendly PDF resume to review my professional experience, enterprise software architecture, certifications, and technical stack.
                 </p>
               </div>
               
               <div className="flex-shrink-0">
                 <Button size="lg" asChild className="group relative bg-gradient-to-r from-violet-600 via-fuchsia-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 text-white font-bold tracking-wide rounded-full px-8 py-6 shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:shadow-[0_0_30px_rgba(8,145,178,0.4)] transition-all hover:scale-105 duration-300">
-                  <a href="/Renukaradhya_MS_Resume.pdf" download>
+                  <a href={portfolioData.personalInfo.resumeUrl} download>
                     <Download className="mr-2.5 h-5 w-5 transition-transform group-hover:-translate-y-1" />
                     Download Resume PDF
                     <span className="absolute -inset-px rounded-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-400 opacity-0 group-hover:opacity-100 blur-sm -z-10 transition-opacity duration-300" />
@@ -318,7 +351,7 @@ const Projects = () => {
         <FadeIn delay={0.3} className="text-center mt-12">
           <Button size="lg" asChild className="group bg-white/5 border border-white/10 hover:bg-white/10 backdrop-blur-md rounded-full px-8 transition-all hover:shadow-[0_0_20px_rgba(255,255,255,0.05)]">
             <a
-              href="https://github.com/Renukaradhyams"
+              href={portfolioData.personalInfo.social.github}
               target="_blank"
               rel="noopener noreferrer"
               className="text-foreground"

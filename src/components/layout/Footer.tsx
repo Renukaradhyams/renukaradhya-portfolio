@@ -1,5 +1,6 @@
 import { Heart, Linkedin, Github, Mail, Globe, ArrowUp } from "lucide-react";
 import { motion } from "framer-motion";
+import { portfolioData } from "@/data/portfolio";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -8,28 +9,30 @@ const Footer = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  const { personalInfo } = portfolioData;
+
   const socialLinks = [
     {
       icon: Linkedin,
-      href: "https://www.linkedin.com/in/renukaradhya-m-s/",
+      href: personalInfo.social.linkedin,
       label: "LinkedIn",
       color: "hover:text-blue-500 hover:bg-blue-500/10 border-blue-500/20",
     },
     {
       icon: Github,
-      href: "https://github.com/Renukaradhyams",
+      href: personalInfo.social.github,
       label: "GitHub",
       color: "hover:text-white hover:bg-white/10 border-white/20",
     },
     {
       icon: Globe,
-      href: "https://renukaradhyams.netlify.app",
+      href: personalInfo.website,
       label: "Portfolio",
       color: "hover:text-cyan-400 hover:bg-cyan-400/10 border-cyan-400/20",
     },
     {
       icon: Mail,
-      href: "mailto:renukaradhyarenums@gmail.com",
+      href: personalInfo.social.email,
       label: "Email",
       color: "hover:text-violet-400 hover:bg-violet-400/10 border-violet-400/20",
     },
@@ -55,7 +58,7 @@ const Footer = () => {
               Renukaradhya<span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400">.</span>
             </motion.p>
             <p className="text-muted-foreground font-medium tracking-wide">
-              Web Development Manager | Full Stack Developer
+              {personalInfo.title}
             </p>
           </div>
 
@@ -94,7 +97,7 @@ const Footer = () => {
               >
                 <Heart className="h-4 w-4 text-rose-500 fill-rose-500/50" />
               </motion.span>
-              <span>by Renukaradhya M S</span>
+              <span>by {personalInfo.name}</span>
             </div>
             <span className="hidden sm:inline text-white/20">•</span>
             <span>© {currentYear} All rights reserved.</span>

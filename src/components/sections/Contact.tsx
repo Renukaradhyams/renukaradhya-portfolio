@@ -7,6 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import { FadeIn } from "@/components/ui/motion";
 import GlassCard from "@/components/ui/GlassCard";
 import { motion, AnimatePresence } from "framer-motion";
+import { portfolioData } from "@/data/portfolio";
 
 const Contact = () => {
   const { toast } = useToast();
@@ -67,28 +68,30 @@ const Contact = () => {
     }));
   };
 
+  const { personalInfo, contact } = portfolioData;
+
   const socialLinks = [
     {
       icon: Linkedin,
-      href: "https://www.linkedin.com/in/renukaradhya-m-s/",
+      href: personalInfo.social.linkedin,
       label: "LinkedIn",
       color: "hover:bg-blue-600 hover:shadow-[0_0_20px_rgba(37,99,235,0.5)]",
     },
     {
       icon: Github,
-      href: "https://github.com/Renukaradhyams",
+      href: personalInfo.social.github,
       label: "GitHub",
       color: "hover:bg-gray-800 hover:shadow-[0_0_20px_rgba(31,41,55,0.5)]",
     },
     {
       icon: Globe,
-      href: "https://renukaradhyams.netlify.app",
+      href: personalInfo.website,
       label: "Portfolio",
       color: "hover:bg-cyan-600 hover:shadow-[0_0_20px_rgba(8,145,178,0.5)]",
     },
     {
       icon: Mail,
-      href: "mailto:renukaradhyarenums@gmail.com",
+      href: personalInfo.social.email,
       label: "Email",
       color: "hover:bg-violet-600 hover:shadow-[0_0_20px_rgba(124,58,237,0.5)]",
     },
@@ -115,8 +118,7 @@ const Contact = () => {
             Let's <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">Connect</span>
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            I'm actively seeking opportunities in Web Development Management and Technical Leadership. 
-            Feel free to reach out for collaborations, opportunities, or just to say hi.
+            {contact.subheading}
           </p>
         </FadeIn>
 
@@ -130,7 +132,7 @@ const Contact = () => {
 
               <div className="space-y-4">
                 <motion.a
-                  href="mailto:renukaradhyarenums@gmail.com"
+                  href={`mailto:${personalInfo.email}`}
                   className="flex items-center gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.05] hover:border-violet-500/30 transition-all group"
                   whileHover={{ x: 4 }}
                 >
@@ -140,13 +142,13 @@ const Contact = () => {
                   <div>
                     <p className="text-sm font-medium text-muted-foreground mb-1 uppercase tracking-wider">Email</p>
                     <p className="font-bold text-foreground group-hover:text-cyan-400 transition-colors">
-                      renukaradhyarenums@gmail.com
+                      {personalInfo.email}
                     </p>
                   </div>
                 </motion.a>
 
                 <motion.a
-                  href="tel:+916360076463"
+                  href={`tel:${personalInfo.phone}`}
                   className="flex items-center gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.05] hover:border-violet-500/30 transition-all group"
                   whileHover={{ x: 4 }}
                 >
@@ -155,7 +157,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-sm font-medium text-muted-foreground mb-1 uppercase tracking-wider">Phone</p>
-                    <p className="font-bold text-foreground group-hover:text-violet-400 transition-colors">+91-6360076463</p>
+                    <p className="font-bold text-foreground group-hover:text-violet-400 transition-colors">{personalInfo.phone}</p>
                   </div>
                 </motion.a>
 
@@ -165,7 +167,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-sm font-medium text-muted-foreground mb-1 uppercase tracking-wider">Location</p>
-                    <p className="font-bold text-foreground">Davangere, India</p>
+                    <p className="font-bold text-foreground">{personalInfo.location}</p>
                   </div>
                 </div>
               </div>
@@ -178,6 +180,22 @@ const Contact = () => {
                 <div className="flex gap-4">
                   {socialLinks.map((social) => (
                     <motion.a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`w-14 h-14 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-muted-foreground hover:text-white transition-all duration-300 ${social.color}`}
+                      aria-label={social.label}
+                      whileHover={{ scale: 1.1, y: -5 }}
+                      whileTap={{ scale: 0.95 }}
+                    >
+                      <social.icon className="h-6 w-6" />
+                    </motion.a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </FadeIn>
                       key={social.label}
                       href={social.href}
                       target="_blank"

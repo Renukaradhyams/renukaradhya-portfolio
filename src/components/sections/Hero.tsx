@@ -3,17 +3,10 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import TypingAnimation from "@/components/ui/TypingAnimation";
 import profileImage from "/Renukaradhya_MS.jpeg";
+import { portfolioData } from "@/data/portfolio";
 
-const roles = [
-  "Web Development Manager",
-  "Full Stack Web Developer",
-  "Technical Lead",
-  "Building Scalable Digital Solutions",
-];
-
-const techStack = [
-  "React.js", "Node.js", "TypeScript", "MySQL", "Azure", "GitHub", "Express.js"
-];
+const roles = portfolioData.hero.roles;
+const techStack = portfolioData.hero.techStack;
 
 const Hero = () => {
   return (
@@ -157,7 +150,7 @@ const Hero = () => {
                 </a>
               </Button>
               <Button variant="outline" size="lg" asChild className="group border-white/10 hover:border-cyan-500/50 hover:bg-cyan-500/10 rounded-full px-8 backdrop-blur-md text-foreground">
-                <a href="/Renukaradhya_MS_Resume.pdf" download>
+                <a href={portfolioData.personalInfo.resumeUrl} download>
                   <Download className="mr-2 h-5 w-5 transition-transform group-hover:-translate-y-0.5" />
                   Resume
                 </a>
@@ -232,8 +225,8 @@ const Hero = () => {
                 whileHover={{ scale: 1.05, y: -5 }}
               >
                 <div className="flex flex-col items-center gap-1">
-                  <span className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">3+</span>
-                  <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Internships</span>
+                  <span className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">BSC Textiles</span>
+                  <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Software Manager</span>
                 </div>
               </motion.div>
             </div>

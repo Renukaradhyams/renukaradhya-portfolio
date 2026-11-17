@@ -1,74 +1,12 @@
-import { Briefcase, Building2, Calendar, MapPin } from "lucide-react";
+import { Building2, Calendar, MapPin } from "lucide-react";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion";
 import GlassCard from "@/components/ui/GlassCard";
 import { motion } from "framer-motion";
-
-const experiences = [
-  {
-    title: "Web Development Manager",
-    company: "BSC – The Textile Mall",
-    location: "Bengaluru, Karnataka, India (Hybrid)",
-    duration: "Jul 2026 – Present",
-    description: [
-      "Leading the development, maintenance, and optimization of BSC’s digital platforms and e-commerce websites.",
-      "Responsible for implementing technical enhancements, website performance optimization, SEO, third-party integrations, bug fixes, and new feature development.",
-      "Coordinating with cross-functional teams to ensure a seamless user experience and efficient digital operations."
-    ],
-    type: "Full-time",
-    gradient: "from-violet-500 to-indigo-500",
-  },
-  {
-    title: "Associate Software Engineer",
-    company: "Sakyaitech Solutions",
-    location: "Bengaluru, Karnataka, India (On-site)",
-    duration: "Sep 2025 – Jun 2026",
-    description: [
-      "Developing scalable full-stack web applications using React.js, SQL, and modern frontend technologies.",
-      "Built responsive frontend interfaces and integrated REST APIs, SMTP email services, and database-driven functionalities for inquiry automation and workflow management systems.",
-      "Collaborated on deployment workflows, version control, debugging, testing, and production-ready web application maintenance."
-    ],
-    type: "Full-time",
-    gradient: "from-blue-500 to-cyan-500",
-  },
-  {
-    title: "Web Development Intern",
-    company: "TechCiti Technologies",
-    location: "India",
-    duration: "Oct 2024 – Jan 2025",
-    description: [
-      "Developed responsive and user-friendly web pages using HTML, CSS, and JavaScript for client-based projects.",
-      "Improved frontend responsiveness, UI consistency, and browser compatibility across multiple devices."
-    ],
-    type: "Web Development",
-    gradient: "from-cyan-500 to-blue-500",
-  },
-  {
-    title: "Technical Intern",
-    company: "Bharat Electronics Limited",
-    location: "India",
-    duration: "Sep 2024 – Oct 2024",
-    description: [
-      "Gained exposure to sonar and radar systems with practical understanding of defense communication technologies.",
-      "Learned fundamentals of electronic communication systems and real-time defense infrastructure workflows."
-    ],
-    type: "Defense Technology",
-    gradient: "from-emerald-400 to-teal-500",
-  },
-  {
-    title: "Cloud & Azure Intern",
-    company: "EakTech",
-    location: "India",
-    duration: "Oct 2023 – Nov 2023",
-    description: [
-      "Worked on Microsoft Azure cloud services with hands-on exposure to deployment and cloud management workflows.",
-      "Assisted in cloud-based deployment configurations and gained understanding of modern cloud infrastructure practices."
-    ],
-    type: "Cloud Computing",
-    gradient: "from-fuchsia-500 to-pink-500",
-  },
-];
+import { portfolioData } from "@/data/portfolio";
 
 const Experience = () => {
+  const experiences = portfolioData.experience;
+
   return (
     <section id="experience" className="section-alt bg-secondary/10 relative overflow-hidden py-32">
       {/* Background decoration */}
@@ -96,7 +34,7 @@ const Experience = () => {
           <div className="absolute left-[20px] sm:left-[28px] top-4 bottom-4 w-0.5 bg-gradient-to-b from-violet-500/50 via-cyan-500/50 to-transparent hidden sm:block" />
 
           {experiences.map((exp, index) => (
-            <StaggerItem key={`${exp.title}-${exp.company}`}>
+            <StaggerItem key={`${exp.title}-${exp.company}-${index}`}>
               <div className="relative pl-10 sm:pl-16 pb-12 last:pb-0">
                 {/* Timeline dot */}
                 <motion.div 

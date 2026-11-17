@@ -1,74 +1,22 @@
-import { Award, Trophy, Medal, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion";
+import { Award, Trophy, Medal, GraduationCap, BookOpen, Sparkles } from "lucide-react";
+import { FadeIn } from "@/components/ui/motion";
 import GlassCard from "@/components/ui/GlassCard";
 import { motion } from "framer-motion";
-import { useRef } from "react";
+import { portfolioData, Education, Achievement, Certification } from "@/data/portfolio";
 
-const certifications = [
-  {
-    name: "Artificial Intelligence",
-    issuer: "Infosys Springboard",
-    year: "Aug 2023",
-    color: "from-violet-500 to-indigo-500",
-  },
-  {
-    name: "Microsoft Azure, AI Fundamentals",
-    issuer: "Microsoft",
-    year: "Aug 2023",
-    color: "from-cyan-500 to-blue-500",
-  },
-  {
-    name: "Python Programming",
-    issuer: "NPTEL",
-    year: "May 2023 – Oct 2024",
-    color: "from-fuchsia-500 to-pink-500",
-  },
-  {
-    name: "Java Programming",
-    issuer: "NPTEL",
-    year: "May 2023 – Oct 2024",
-    color: "from-emerald-400 to-teal-500",
-  },
-  {
-    name: "Data Analytics",
-    issuer: "NPTEL",
-    year: "May 2023 – Oct 2024",
-    color: "from-blue-400 to-indigo-500",
-  },
-  {
-    name: "Data Science",
-    issuer: "NPTEL",
-    year: "May 2023 – Oct 2024",
-    color: "from-violet-400 to-purple-600",
-  },
-];
-
-const achievements = [
-  {
-    icon: Medal,
-    title: "Runner-Up",
-    description: "ISTE – State Level | Product Marketing",
-    year: "July 2022",
-  },
-  {
-    icon: Medal,
-    title: "Runner-Up",
-    description: "STM32 – Microcontrollers | Institute-Level",
-    year: "Nov 2023",
-  },
-  {
-    icon: Trophy,
-    title: "Institute Best Project",
-    description: "Humanoid Robot",
-    year: "May 2025",
-  },
-];
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+  Trophy,
+  Medal,
+};
 
 const Achievements = () => {
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const { education, achievements, certifications } = portfolioData;
 
   return (
-    <section id="achievements" className="section bg-background relative overflow-hidden py-32">
+    <section id="education" className="section bg-background relative overflow-hidden py-32">
+      {/* Anchor for achievements navigation */}
+      <div id="achievements" className="absolute -top-10" />
+
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 -right-40 w-[600px] h-[600px] bg-cyan-600/5 rounded-full blur-[120px]" />
@@ -80,51 +28,69 @@ const Achievements = () => {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-6 mx-auto">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
             <p className="text-cyan-400 font-medium tracking-wide text-xs uppercase">
-              Milestones
+              Academic & Professional Milestones
             </p>
           </div>
           <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Achievements & <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">Certifications</span>
+            Education & <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-violet-400">Milestones</span>
           </h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+            Engineering foundation complemented by technical achievements, awards, and cloud certification.
+          </p>
         </FadeIn>
 
-        <div className="grid lg:grid-cols-12 gap-8 mb-16">
-          {/* Achievements Card */}
-          <div className="lg:col-span-4">
-            <FadeIn direction="left" className="h-full">
+        <div className="grid lg:grid-cols-12 gap-8 mb-12">
+          {/* Education Card (Left - 6 cols) */}
+          <div className="lg:col-span-6">
+            <FadeIn direction="right" className="h-full">
               <GlassCard className="p-8 h-full border border-white/5 bg-white/[0.02]">
                 <div className="flex items-center gap-4 mb-8">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center shadow-lg relative overflow-hidden">
-                    <div className="absolute inset-0 bg-white/20 opacity-0 hover:opacity-100 transition-opacity" />
-                    <Trophy className="h-7 w-7 text-white relative z-10" />
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg">
+                    <GraduationCap className="h-7 w-7 text-white" />
                   </div>
                   <div>
                     <h3 className="font-heading text-2xl font-bold text-foreground">
-                      Achievements
+                      Education
                     </h3>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mt-0.5">
+                      Academic Background
+                    </p>
                   </div>
                 </div>
 
-                <div className="space-y-4">
-                  {achievements.map((achievement, index) => (
+                <div className="space-y-6">
+                  {education.map((edu: Education, index: number) => (
                     <motion.div
-                      key={achievement.title + achievement.description}
-                      className="p-5 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 transition-colors group relative overflow-hidden"
+                      key={edu.degree}
+                      className="p-5 rounded-2xl border border-white/5 bg-white/[0.03] hover:bg-white/[0.06] transition-all relative overflow-hidden group"
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.1 }}
                       viewport={{ once: true }}
                     >
-                      <div className="absolute -right-4 -top-4 w-16 h-16 bg-gradient-to-br from-violet-500/10 to-cyan-500/10 rounded-full blur-xl group-hover:bg-violet-500/20 transition-colors" />
-                      <div className="flex items-start gap-4 relative z-10">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500/20 to-cyan-500/20 flex items-center justify-center shrink-0 border border-white/10 group-hover:scale-110 transition-transform">
-                          <achievement.icon className="h-5 w-5 text-cyan-400" />
-                        </div>
+                      <div className="flex items-start justify-between gap-4 mb-2">
                         <div>
-                          <p className="font-bold text-foreground text-base group-hover:text-cyan-300 transition-colors">{achievement.title}</p>
-                          <p className="text-sm text-muted-foreground mt-1">{achievement.description}</p>
+                          <h4 className="font-heading font-bold text-foreground text-base group-hover:text-cyan-300 transition-colors">
+                            {edu.degree}
+                          </h4>
+                          {edu.field && (
+                            <p className="text-xs font-semibold text-cyan-400/90 mt-0.5">
+                              {edu.field}
+                            </p>
+                          )}
                         </div>
+                        <span className="text-xs font-bold text-cyan-300 bg-cyan-500/10 px-2.5 py-1 rounded-full border border-cyan-500/25 whitespace-nowrap">
+                          {edu.grade}
+                        </span>
                       </div>
+
+                      <div className="flex items-center gap-2 text-xs text-muted-foreground mt-2">
+                        <BookOpen className="h-3.5 w-3.5 flex-shrink-0 text-violet-400" />
+                        <span>{edu.institution}</span>
+                      </div>
+                      <p className="text-[11px] font-medium text-muted-foreground/75 mt-1">
+                        {edu.year}
+                      </p>
                     </motion.div>
                   ))}
                 </div>
@@ -132,48 +98,87 @@ const Achievements = () => {
             </FadeIn>
           </div>
 
-          {/* Certifications Card */}
-          <div className="lg:col-span-8">
-            <FadeIn direction="right" delay={0.2} className="h-full">
+          {/* Right Column (6 cols): Achievements & Certification */}
+          <div className="lg:col-span-6 flex flex-col gap-8">
+            {/* Achievements Card */}
+            <FadeIn direction="left" className="flex-1">
               <GlassCard className="p-8 h-full border border-white/5 bg-white/[0.02]">
-                <div className="flex items-center justify-between mb-8">
-                  <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-violet-500 flex items-center justify-center shadow-lg">
-                      <Award className="h-7 w-7 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="font-heading text-2xl font-bold text-foreground">
-                        Certifications
-                      </h3>
-                    </div>
+                <div className="flex items-center gap-4 mb-8">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center shadow-lg relative overflow-hidden">
+                    <Trophy className="h-7 w-7 text-white relative z-10" />
+                  </div>
+                  <div>
+                    <h3 className="font-heading text-2xl font-bold text-foreground">
+                      Achievements
+                    </h3>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mt-0.5">
+                      Honors & Recognition
+                    </p>
                   </div>
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4">
-                  {certifications.map((cert, index) => (
-                    <motion.div
-                      key={cert.name}
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: index * 0.05 }}
-                      viewport={{ once: true }}
-                    >
-                      <GlassCard className="p-6 h-full border border-white/5 bg-background/50 hover:bg-white/5 hover:border-white/10 transition-all duration-300 group hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
-                        <div className={`w-12 h-1 rounded-full bg-gradient-to-r ${cert.color} mb-5 group-hover:w-full transition-all duration-500`} />
-                        <div className="flex items-start justify-between gap-4">
-                          <div>
-                            <h4 className="font-heading font-bold text-foreground text-lg mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-violet-400 group-hover:to-cyan-400 transition-all">
-                              {cert.name}
-                            </h4>
-                            <p className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-                              <Sparkles className="h-3 w-3 text-cyan-400" />
-                              {cert.issuer}
-                            </p>
+                <div className="space-y-4">
+                  {achievements.map((achievement: Achievement, index: number) => {
+                    const IconComponent = iconMap[achievement.iconName] || Trophy;
+                    return (
+                      <motion.div
+                        key={achievement.title + achievement.description}
+                        className="p-4 rounded-2xl border border-white/5 bg-white/5 hover:bg-white/10 transition-colors group relative overflow-hidden"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ delay: index * 0.1 }}
+                        viewport={{ once: true }}
+                      >
+                        <div className="absolute -right-4 -top-4 w-16 h-16 bg-gradient-to-br from-violet-500/10 to-cyan-500/10 rounded-full blur-xl group-hover:bg-violet-500/20 transition-colors" />
+                        <div className="flex items-start justify-between gap-4 relative z-10">
+                          <div className="flex items-start gap-3.5">
+                            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500/20 to-cyan-500/20 flex items-center justify-center shrink-0 border border-white/10 group-hover:scale-110 transition-transform">
+                              <IconComponent className="h-5 w-5 text-cyan-400" />
+                            </div>
+                            <div>
+                              <p className="font-bold text-foreground text-sm group-hover:text-cyan-300 transition-colors">
+                                {achievement.title}
+                              </p>
+                              <p className="text-xs text-muted-foreground mt-0.5">
+                                {achievement.description}
+                              </p>
+                            </div>
                           </div>
+                          <span className="text-[11px] font-semibold text-violet-300 bg-violet-500/10 px-2.5 py-0.5 rounded-full border border-violet-500/20 whitespace-nowrap">
+                            {achievement.year}
+                          </span>
                         </div>
-                      </GlassCard>
-                    </motion.div>
-                  ))}
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </GlassCard>
+            </FadeIn>
+
+            {/* Certification Card (Kept single Microsoft Azure AI Fundamentals) */}
+            <FadeIn direction="left" delay={0.1}>
+              <GlassCard className="p-6 border border-cyan-500/20 bg-gradient-to-br from-cyan-950/20 via-background/40 to-violet-950/20 relative overflow-hidden group hover:border-cyan-500/40 transition-all">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-500 flex items-center justify-center shadow-lg">
+                      <Award className="h-6 w-6 text-white" />
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-400">
+                        Professional Certification
+                      </span>
+                      <h4 className="font-heading font-bold text-foreground text-base mt-0.5 group-hover:text-cyan-300 transition-colors">
+                        {certifications[0]?.name}
+                      </h4>
+                      <p className="text-xs text-muted-foreground flex items-center gap-1.5 mt-0.5">
+                        <Sparkles className="h-3 w-3 text-cyan-400" />
+                        <span>{certifications[0]?.issuer}</span>
+                      </p>
+                    </div>
+                  </div>
+                  <span className="text-xs font-bold text-cyan-300 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20 whitespace-nowrap">
+                    {certifications[0]?.year}
+                  </span>
                 </div>
               </GlassCard>
             </FadeIn>
