@@ -1,106 +1,88 @@
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { portfolioData } from "@/data/portfolio";
 
 const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Experience", href: "#experience" },
-  { name: "Projects", href: "#projects" },
+  { name: "Work", href: "#work" },
   { name: "Skills", href: "#skills" },
+  { name: "Experience", href: "#experience" },
   { name: "Education", href: "#education" },
   { name: "Contact", href: "#contact" },
 ];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const { name, resumeUrl } = portfolioData.personalInfo;
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsOpen(false);
+      toggleRef.current?.focus();
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-background/80 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] border-b border-white/5"
-          : "bg-transparent"
-      } ${isScrolled ? "py-3" : "py-6"}`}
-    >
-      <div className="container-custom flex items-center justify-between">
-        <a
-          href="#"
-          className={`font-heading text-2xl font-bold transition-all duration-300 ${
-            isScrolled ? "text-foreground" : "text-white"
-          }`}
-        >
-          Renukaradhya<span className="text-cyan-400">.</span>
+    <header className="sticky top-0 z-50 border-b bg-background">
+      <nav aria-label="Main" className="wrap flex h-16 items-center justify-between">
+        <a href="#top" className="text-xl font-bold tracking-tight">
+          {name}
         </a>
 
-        {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center gap-8 bg-white/[0.02] border border-white/5 px-6 py-2 rounded-full backdrop-blur-md">
+        <div className="hidden items-center gap-7 text-base md:flex">
           {navLinks.map((link) => (
             <a
-              key={link.name}
+              key={link.href}
               href={link.href}
-              className={`text-sm font-semibold tracking-wide transition-colors relative group text-muted-foreground hover:text-white`}
+              className="py-2 font-medium decoration-accent decoration-2 underline-offset-8 hover:underline"
             >
               {link.name}
-              <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-violet-400 to-cyan-400 transition-all duration-300 group-hover:w-full rounded-full opacity-0 group-hover:opacity-100" />
             </a>
           ))}
+          <a href={resumeUrl} download className="text-link py-2">
+            Résumé
+          </a>
         </div>
 
-        <div className="hidden lg:flex items-center gap-4">
-          <Button
-            variant="default"
-            size="sm"
-            asChild
-            className="bg-white/5 hover:bg-white/10 text-white border border-white/10 shadow-[0_0_15px_rgba(255,255,255,0.05)] hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-all rounded-full px-6"
-          >
-            <a href="#contact">Hire Me</a>
-          </Button>
-        </div>
+        <button
+          ref={toggleRef}
+          type="button"
+          onClick={() => setIsOpen((open) => !open)}
+          className="-mr-3 p-3 md:hidden"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+        >
+          {isOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
+      </nav>
 
-        {/* Mobile Menu Button */}
-        <div className="lg:hidden flex items-center gap-2">
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className={`p-2 rounded-lg transition-colors ${
-              isScrolled ? "text-foreground hover:bg-white/5" : "text-white hover:bg-white/10"
-            }`}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+      <div
+        id="mobile-menu"
+        hidden={!isOpen}
+        className="absolute inset-x-0 top-full border-y bg-background shadow-lg md:hidden"
+      >
+        <div className="wrap flex flex-col py-3">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setIsOpen(false)}
+              className="py-3 text-xl font-semibold"
+            >
+              {link.name}
+            </a>
+          ))}
+          <a href={resumeUrl} download className="btn btn-primary my-3">
+            Download résumé
+          </a>
         </div>
       </div>
-
-      {/* Mobile Navigation */}
-      {isOpen && (
-        <div className="lg:hidden bg-background/95 backdrop-blur-xl border-t border-white/5 absolute w-full left-0 mt-3 shadow-2xl">
-          <div className="container-custom py-6 flex flex-col gap-4">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="text-foreground/80 hover:text-cyan-400 py-3 font-semibold text-lg border-b border-white/5 last:border-0 transition-colors"
-              >
-                {link.name}
-              </a>
-            ))}
-            <Button variant="default" size="lg" asChild className="mt-4 bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-500 hover:to-cyan-500 text-white border-0 shadow-[0_0_20px_rgba(124,58,237,0.3)]">
-              <a href="#contact">Hire Me</a>
-            </Button>
-          </div>
-        </div>
-      )}
-    </nav>
+    </header>
   );
 };
 
