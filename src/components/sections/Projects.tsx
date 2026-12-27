@@ -12,8 +12,9 @@ const Projects = () => {
               Five systems for {suite.company}
             </h2>
             <p className="mt-5 text-muted-foreground">
-              An in-house suite, designed around how the company already works. The systems are
-              internal, so there is no public demo, but I'm glad to talk through how they're built.
+              An in-house suite, designed around how the company already works. Two are
+              linked here. The others have no public demo, but I'm glad to talk through how
+              they're built.
             </p>
             <p className="mt-4 text-muted-foreground">{suite.date}</p>
           </div>
@@ -23,6 +24,17 @@ const Projects = () => {
                 <dt className="text-2xl font-bold leading-tight text-primary">{system.title}</dt>
                 <dd>
                   {system.description}
+                  {system.link && (
+                    <a
+                      href={system.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link mt-1 block w-fit"
+                    >
+                      {new URL(system.link).hostname}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
                   {system.inProgress && (
                     <span className="ml-2 whitespace-nowrap rounded-sm bg-accent px-2 py-0.5 text-base font-semibold text-accent-foreground">
                       In development

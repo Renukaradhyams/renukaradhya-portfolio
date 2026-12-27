@@ -1,6 +1,7 @@
 export interface SuiteSystem {
   title: string;
   description: string;
+  link?: string;
   inProgress?: boolean;
 }
 
@@ -61,12 +62,14 @@ const suite = {
       description: "Employee records and HR operations, with role-based access control.",
     },
     {
-      title: "CRM",
-      description: "Customers, leads and communication, built around the company's own sales workflow.",
+      title: "Website and CRM",
+      description: "The company website, with a CRM for customers, leads and communication built around its own sales workflow.",
+      link: "https://bsctextiles.in/",
     },
     {
       title: "Employee tracking",
-      description: "Gives management visibility into employee activity and operations.",
+      description: "A complete tracking system that gives management visibility into employee activity and operations.",
+      link: "https://emptrack.bsctextiles.in/",
     },
     {
       title: "Purchase orders",
