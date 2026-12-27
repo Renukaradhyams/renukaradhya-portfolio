@@ -77,6 +77,8 @@ const Projects = () => {
           <div className="flex flex-wrap gap-2 p-1.5 rounded-2xl bg-white/70 border border-slate-900/10 backdrop-blur-md">
             {categories.map((category) => (
               <button
+                type="button"
+                aria-pressed={activeCategory === category}
                 key={category}
                 onClick={() => setActiveCategory(category)}
                 className={`relative px-5 py-2.5 rounded-xl text-xs md:text-sm font-bold tracking-wide transition-all duration-300 ${
@@ -243,6 +245,8 @@ const Projects = () => {
                           <img 
                             src={project.image} 
                             alt={project.title} 
+                            loading="lazy"
+                            decoding="async"
                             className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-110"
                           />
                         ) : (

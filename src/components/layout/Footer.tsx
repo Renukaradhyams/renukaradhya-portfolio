@@ -100,7 +100,7 @@ const Footer = () => {
               <span>by {personalInfo.name}</span>
             </div>
             <span className="hidden sm:inline text-slate-400">•</span>
-            <span>© {currentYear} All rights reserved.</span>
+            <span suppressHydrationWarning>© {currentYear} All rights reserved.</span>
           </div>
         </div>
 

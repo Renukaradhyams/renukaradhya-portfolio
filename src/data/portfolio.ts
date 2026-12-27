@@ -25,7 +25,7 @@ export interface Project {
 export interface Experience {
   title: string;
   company: string;
-  location: string;
+  location?: string;
   duration: string;
   type: string;
   gradient: string;
@@ -197,6 +197,32 @@ export const portfolioData = {
         "Built responsive frontends, integrated REST APIs, debugged and optimized performance.",
         "Handled deployment, version control, testing and production maintenance using GitHub and Hostinger; delivered SEO and performance improvements.",
       ],
+    },
+    {
+      title: "Web Development Intern",
+      company: "TechCiti Technologies",
+      duration: "Oct 2024 – Jan 2025",
+      type: "Internship",
+      gradient: "from-amber-500 to-orange-500",
+      description: [
+        "Built responsive web pages with HTML, CSS and JavaScript; improved UI consistency and cross-browser compatibility.",
+      ],
+    },
+    {
+      title: "Technical Intern",
+      company: "Bharat Electronics Limited",
+      duration: "Sep 2024 – Oct 2024",
+      type: "Internship",
+      gradient: "from-fuchsia-500 to-pink-500",
+      description: ["Gained exposure to sonar, radar and defense communication systems."],
+    },
+    {
+      title: "Cloud & Azure Intern",
+      company: "EakTech",
+      duration: "Oct 2023 – Nov 2023",
+      type: "Internship",
+      gradient: "from-blue-400 to-cyan-500",
+      description: ["Worked on Microsoft Azure services, deployment configurations and cloud management workflows."],
     },
   ] as Experience[],
 

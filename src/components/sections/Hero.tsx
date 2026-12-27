@@ -2,9 +2,9 @@ import { ArrowDown, Download, FolderKanban, Phone, Mail, Code, Sparkles, Send } 
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import TypingAnimation from "@/components/ui/TypingAnimation";
-import profileImage from "/Renukaradhya_MS.webp";
 import { portfolioData } from "@/data/portfolio";
 
+const profileImage = "/Renukaradhya_MS.webp";
 const roles = portfolioData.hero.roles;
 const techStack = portfolioData.hero.techStack;
 
@@ -197,6 +197,8 @@ const Hero = () => {
                 <img
                   src={profileImage}
                   alt="Renukaradhya M S"
+                  width={800}
+                  height={912}
                   className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700"
                 />
               </div>

@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Index from "@/pages/Index";
+import Navbar from "@/components/layout/Navbar";
 import Contact from "@/components/sections/Contact";
 import { portfolioData } from "@/data/portfolio";
 
@@ -37,6 +38,16 @@ describe("page", () => {
     const { container } = render(<Index />);
     expect(container.querySelector('a[href="https://bsctextiles.in/"]')).not.toBeNull();
     expect(container.querySelector('a[href="https://emptrack.bsctextiles.in/"]')).not.toBeNull();
+  });
+
+  it("closes the mobile menu after choosing Hire Me or pressing Escape", () => {
+    render(<Navbar />);
+    fireEvent.click(screen.getByLabelText("Open menu"));
+    fireEvent.click(screen.getAllByText("Hire Me").at(-1)!);
+    expect(screen.getByLabelText("Open menu")).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(screen.getByLabelText("Open menu"));
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.getByLabelText("Open menu")).toHaveFocus();
   });
 
   it("references files that exist in public", () => {

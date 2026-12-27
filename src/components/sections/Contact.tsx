@@ -10,11 +10,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
 
 const Contact = () => {
+  const { personalInfo, contact } = portfolioData;
   const { toast } = useToast();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: "",
+    _gotcha: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -40,7 +42,7 @@ const Contact = () => {
           description: "Thank you for reaching out. I'll get back to you soon.",
         });
 
-        setFormData({ name: "", email: "", message: "" });
+        setFormData({ name: "", email: "", message: "", _gotcha: "" });
         
         setTimeout(() => setIsSuccess(false), 3000);
       } else {
@@ -51,7 +53,7 @@ const Contact = () => {
 
       toast({
         title: "Failed to send",
-        description: "Something went wrong. Please try again later.",
+        description: `Your message is still in the form. Try again, or email ${personalInfo.email}.`,
         variant: "destructive",
       });
     } finally {
@@ -67,8 +69,6 @@ const Contact = () => {
       [e.target.name]: e.target.value,
     }));
   };
-
-  const { personalInfo, contact } = portfolioData;
 
   const socialLinks = [
     {
@@ -215,6 +215,7 @@ const Contact = () => {
                   <Input
                     id="name"
                     name="name"
+                    autoComplete="name"
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="John Doe"
@@ -234,6 +235,7 @@ const Contact = () => {
                     id="email"
                     name="email"
                     type="email"
+                    autoComplete="email"
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="john@example.com"
@@ -260,6 +262,18 @@ const Contact = () => {
                     className="bg-background border-slate-900/10 resize-none focus:border-cyan-500 focus:ring-cyan-500/20 rounded-xl"
                   />
                 </div>
+
+                {/* Spam trap: people never see it, and Formspree drops messages that fill it in. */}
+                <input
+                  type="text"
+                  name="_gotcha"
+                  value={formData._gotcha}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
 
                 <AnimatePresence mode="wait">
                   <motion.div
