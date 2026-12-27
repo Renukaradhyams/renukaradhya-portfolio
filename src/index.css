@@ -1,148 +1,428 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Palette: white cotton, dyed indigo, marigold and madder.
-   Tokens are HSL channels so Tailwind can apply opacity. */
+/* Premium Portfolio Design System
+   Dark-first theme with glassmorphism and modern animations
+*/
+
+
 @layer base {
   :root {
-    color-scheme: light;
+    /* Core Colors - Light Mode */
+    --background: 250 60% 99%;
+    --foreground: 222 47% 11%;
 
-    --background: 0 0% 100%;
-    --foreground: 233 52% 15%;
+    /* Card & Surface */
     --card: 0 0% 100%;
-    --card-foreground: 233 52% 15%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 233 52% 15%;
+    --card-foreground: 222 47% 11%;
 
-    --primary: 233 54% 29%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Primary - Deep Indigo */
+    --primary: 231 48% 28%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 230 45% 96%;
-    --secondary-foreground: 233 52% 15%;
-    --muted: 230 45% 96%;
-    --muted-foreground: 231 19% 40%;
-    --accent: 39 90% 54%;
-    --accent-foreground: 233 52% 15%;
-    --madder: 353 62% 43%;
-    --destructive: 353 62% 43%;
+
+    /* Secondary - Light Gray */
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    /* Muted */
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 22% 34%;
+
+    /* Accent - Teal/Cyan */
+    --accent: 192 91% 32%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 230 28% 86%;
-    --input: 230 18% 56%;
-    --ring: 233 54% 29%;
-    --radius: 0.25rem;
+    /* Borders & Inputs */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 231 48% 28%;
+
+    --radius: 0.75rem;
+
+    /* Extended palette */
+    --indigo-50: 226 100% 97%;
+    --indigo-100: 226 100% 94%;
+    --indigo-600: 231 48% 28%;
+    --indigo-700: 232 51% 22%;
+    --indigo-800: 232 52% 18%;
+    --indigo-900: 232 53% 14%;
+    
+    --teal-400: 174 62% 50%;
+    --teal-500: 174 62% 40%;
+    --teal-600: 174 62% 32%;
+    
+    --gray-50: 210 20% 98%;
+    --gray-100: 210 20% 96%;
+    --gray-200: 214 32% 91%;
+    --gray-300: 213 27% 84%;
+    --gray-400: 215 20% 65%;
+    --gray-500: 215 16% 47%;
+    --gray-600: 215 19% 35%;
+    --gray-700: 217 33% 17%;
+    --gray-800: 222 47% 11%;
+    --gray-900: 224 71% 4%;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.05), 0 10px 20px -5px rgba(0, 0, 0, 0.05);
+    --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.08), 0 20px 40px -10px rgba(0, 0, 0, 0.08);
+    --shadow-glow: 0 0 40px -10px hsl(var(--accent) / 0.3);
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 210 20% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 210 100% 60%;
+    --primary-foreground: 222 47% 4%;
+
+    --secondary: 217 33% 12%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 217 33% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 174 70% 45%;
+    --accent-foreground: 222 47% 4%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 15%;
+    --input: 217 33% 15%;
+    --ring: 174 70% 45%;
+
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.2), 0 10px 20px -5px rgba(0, 0, 0, 0.3);
+    --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.3), 0 20px 40px -10px rgba(0, 0, 0, 0.4);
+    --shadow-glow: 0 0 60px -10px hsl(var(--accent) / 0.4);
+
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
   * {
     @apply border-border;
   }
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+  }
+
+  /* Smooth theme transitions for all elements */
+  *,
+  *::before,
+  *::after {
+    transition-property: color, background-color, border-color, box-shadow, opacity;
+    transition-duration: 300ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Exclude animations from theme transitions to prevent conflicts */
+  [class*="animate-"],
+  [class*="motion-"] {
+    transition-property: none;
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
-    font-size: 1.125rem;
-    line-height: 1.6;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
   }
 
-  h1,
-  h2,
-  h3 {
-    text-wrap: balance;
-  }
-
-  :focus-visible {
-    outline: 3px solid hsl(var(--accent));
-    outline-offset: 3px;
-  }
-
-  ::selection {
-    background: hsl(var(--accent));
-    color: hsl(var(--accent-foreground));
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   }
 }
 
 @layer components {
-  .wrap {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  /* Section styling */
+  .section {
+    @apply py-16 md:py-24 px-4 md:px-8;
   }
 
-  .section-title {
-    font-stretch: 112%;
-    @apply text-4xl sm:text-5xl font-bold leading-[1.05] tracking-tight;
+  .section-alt {
+    @apply py-16 md:py-24 px-4 md:px-8 bg-secondary/50 dark:bg-secondary/20;
   }
 
-  .text-link {
-    @apply font-semibold text-primary underline decoration-accent decoration-2 underline-offset-4 hover:decoration-primary;
+  /* Container */
+  .container-custom {
+    @apply max-w-6xl mx-auto;
   }
 
-  .btn {
-    @apply inline-flex min-h-12 items-center justify-center rounded px-6 font-semibold transition-colors duration-150;
+  /* Glassmorphism card */
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl;
+    @apply bg-card/60 dark:bg-card/40 backdrop-blur-xl;
+    @apply border border-border/50 dark:border-white/10;
+    box-shadow: var(--shadow-card);
   }
 
-  .btn-primary {
-    @apply bg-primary text-primary-foreground hover:bg-foreground;
+  .glass-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent dark:from-white/5 pointer-events-none;
   }
 
-  .btn-outline {
-    @apply border-2 border-primary text-primary hover:bg-secondary;
+  .glass-card:hover {
+    box-shadow: var(--shadow-card-hover), var(--shadow-glow);
+    transform: translateY(-2px);
   }
 
-  .field {
-    @apply block w-full rounded border border-input bg-background px-4 py-3 text-foreground;
+  /* Skill card styling */
+  .skill-card {
+    @apply relative overflow-hidden bg-card/80 dark:bg-card/60 backdrop-blur-sm p-6 rounded-xl;
+    @apply border border-border/50 dark:border-white/10 transition-all duration-300;
+    box-shadow: var(--shadow-card);
   }
 
-  /* Tools chart. Every column is a warp thread; a filled cell is weft
-     passing over it, so a tool used on neighbouring projects reads as
-     one continuous strip of cloth. */
-  .weave {
-    border-collapse: collapse;
+  .skill-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
   }
 
-  .weave td {
-    @apply h-9 p-0;
-    min-width: 1.6rem;
-    background: linear-gradient(hsl(var(--border)), hsl(var(--border))) center / 3px 100% no-repeat;
+  /* Project card styling */
+  .project-card {
+    @apply bg-card/80 dark:bg-card/60 backdrop-blur-sm rounded-xl;
+    @apply border border-border/50 dark:border-white/10 overflow-hidden transition-all duration-300;
+    box-shadow: var(--shadow-card);
   }
 
-  .weave td > span {
-    @apply block;
-    height: 1.4rem;
-    background-color: hsl(var(--primary));
-    background-image: repeating-linear-gradient(
-      0deg,
-      hsl(0 0% 100% / 0.16) 0 1px,
-      transparent 1px 4px
+  .project-card:hover {
+    box-shadow: var(--shadow-card-hover), var(--shadow-glow);
+    transform: translateY(-4px);
+  }
+
+  /* Timeline styling */
+  .timeline-item {
+    @apply relative pl-8 pb-8 border-l-2 border-border/50 dark:border-accent/30 last:pb-0;
+  }
+
+  .timeline-dot {
+    @apply absolute left-[-9px] top-1 w-4 h-4 rounded-full bg-accent border-4 border-background;
+    box-shadow: 0 0 0 4px hsl(var(--accent) / 0.2);
+  }
+
+  /* Badge styling */
+  .tech-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+    @apply bg-accent/10 dark:bg-accent/20 text-accent border border-accent/20;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
+  }
+
+  /* Hero gradient background */
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(222 47% 6%) 0%,
+      hsl(231 48% 12%) 30%,
+      hsl(232 52% 18%) 60%,
+      hsl(224 71% 8%) 100%
     );
   }
 
-  .weave tbody tr:nth-child(3n + 3) td > span {
-    background-color: hsl(var(--madder));
+  .hero-gradient-light {
+    background: linear-gradient(
+      135deg,
+      hsl(231 48% 28%) 0%,
+      hsl(232 52% 22%) 50%,
+      hsl(232 53% 18%) 100%
+    );
   }
 
-  .weave tbody tr:nth-child(3n + 2) td > span {
-    background-color: hsl(var(--accent));
+  /* Glow effects */
+  .glow-accent {
+    box-shadow: 0 0 40px -10px hsl(var(--accent) / 0.5);
   }
 
-  .weave .project-name {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    @apply inline-block whitespace-nowrap pt-2 text-left;
+  .text-glow {
+    text-shadow: 0 0 40px hsl(var(--accent) / 0.5);
+  }
+
+  /* Profile image styling */
+  .profile-image {
+    @apply relative rounded-2xl overflow-hidden;
+    box-shadow: 
+      0 0 0 3px hsl(var(--accent) / 0.4),
+      0 0 40px hsl(var(--accent) / 0.2),
+      var(--shadow-xl);
+  }
+
+  .profile-image::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(135deg, transparent 50%, hsl(var(--accent) / 0.15) 100%);
+  }
+
+  /* Section backgrounds */
+  .section-pattern {
+    @apply relative;
+    background-image: 
+      radial-gradient(circle at 20% 50%, hsl(var(--accent) / 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, hsl(var(--primary) / 0.03) 0%, transparent 50%);
+  }
+
+  .section-pattern-alt {
+    @apply relative;
+    background-image: 
+      radial-gradient(circle at 80% 20%, hsl(var(--accent) / 0.04) 0%, transparent 50%),
+      radial-gradient(circle at 20% 80%, hsl(var(--primary) / 0.04) 0%, transparent 50%);
+  }
+
+  .section-dots {
+    background-image: radial-gradient(circle, hsl(var(--accent) / 0.1) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Horizontal scroll container */
+  .horizontal-scroll {
+    @apply flex gap-4 overflow-x-auto pb-4 -mx-4 px-4;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .horizontal-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Animated border gradient */
+  .border-gradient {
+    @apply relative;
+  }
+
+  .border-gradient::before {
+    content: '';
+    @apply absolute inset-0 rounded-2xl p-[1px];
+    background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)), hsl(var(--accent)));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: borderRotate 4s linear infinite;
+  }
+
+  @keyframes borderRotate {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.6s ease-out forwards;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { 
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideInLeft {
+    from { 
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to { 
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { 
+      box-shadow: 0 0 20px hsl(var(--accent) / 0.3);
+    }
+    50% { 
+      box-shadow: 0 0 40px hsl(var(--accent) / 0.5), 0 0 60px hsl(var(--accent) / 0.3);
+    }
+  }
+
+  /* Stagger animation delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
+
+@layer utilities {
+  .font-heading {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   }
 }

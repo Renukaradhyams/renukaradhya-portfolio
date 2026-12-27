@@ -1,46 +1,99 @@
+import { Building2, Calendar, MapPin } from "lucide-react";
+import { FadeIn, StaggerContainer, StaggerItem } from "@/components/ui/motion";
+import GlassCard from "@/components/ui/GlassCard";
+import { motion } from "framer-motion";
 import { portfolioData } from "@/data/portfolio";
 
 const Experience = () => {
-  const { experience, internships } = portfolioData;
+  const experiences = portfolioData.experience;
 
   return (
-    <section id="experience" aria-labelledby="experience-title" className="bg-secondary py-20 md:py-28">
-      <div className="wrap">
-        <h2 id="experience-title" className="section-title">Experience</h2>
-        <ol className="mt-10">
-          {experience.map((role) => (
-            <li
-              key={role.title}
-              className="grid gap-x-10 gap-y-2 border-t border-input py-8 md:grid-cols-[14rem_1fr]"
-            >
-              <div className="text-base text-muted-foreground">
-                <p className="font-semibold text-foreground">{role.duration}</p>
-                <p>{role.location}</p>
-              </div>
-              <div className="max-w-2xl">
-                <h3 className="text-2xl font-bold leading-tight">{role.title}</h3>
-                <p className="font-semibold text-primary">{role.company}</p>
-                <ul className="mt-3 list-disc space-y-2 pl-5 marker:text-primary">
-                  {role.description.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </li>
-          ))}
-        </ol>
+    <section id="experience" className="section-alt bg-secondary/10 relative overflow-hidden py-32">
+      {/* Background decoration */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-1/3 -left-40 w-96 h-96 bg-violet-600/5 rounded-full blur-[100px]" />
+        <div className="absolute bottom-1/3 -right-40 w-96 h-96 bg-cyan-600/5 rounded-full blur-[100px]" />
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-gradient-radial from-violet-500/5 via-transparent to-cyan-500/5 rounded-full blur-[100px]" />
+      </div>
 
-        <h3 className="mt-8 text-2xl font-bold">Internships</h3>
-        <ul className="mt-5 grid gap-8 md:grid-cols-3">
-          {internships.map((role) => (
-            <li key={role.company} className="text-base">
-              <p className="text-lg font-bold leading-snug">{role.company}</p>
-              <p className="font-semibold text-primary">{role.title}</p>
-              <p className="text-muted-foreground">{role.duration}</p>
-              <p className="mt-2">{role.description[0]}</p>
-            </li>
+      <div className="container-custom relative z-10">
+        <FadeIn className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/20 mb-6 mx-auto">
+            <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse"></span>
+            <p className="text-violet-700 font-medium tracking-wide text-xs uppercase">
+              Professional Journey
+            </p>
+          </div>
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-6">
+            Experience & <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-cyan-600">Career Timeline</span>
+          </h2>
+        </FadeIn>
+
+        <StaggerContainer className="max-w-4xl mx-auto relative" staggerDelay={0.15}>
+          {/* Vertical timeline line */}
+          <div className="absolute left-[20px] sm:left-[28px] top-4 bottom-4 w-0.5 bg-gradient-to-b from-violet-500/50 via-cyan-500/50 to-transparent hidden sm:block" />
+
+          {experiences.map((exp, index) => (
+            <StaggerItem key={`${exp.title}-${exp.company}-${index}`}>
+              <div className="relative pl-10 sm:pl-16 pb-12 last:pb-0">
+                {/* Timeline dot */}
+                <motion.div 
+                  className="absolute left-0 sm:left-[21px] top-6 w-4 h-4 rounded-full bg-background border-2 border-violet-500 shadow-[0_0_10px_rgba(139,92,246,0.6)] z-10 hidden sm:block"
+                  initial={{ scale: 0, boxShadow: "0 0 0 rgba(139,92,246,0)" }}
+                  whileInView={{ scale: 1, boxShadow: "0 0 15px rgba(139,92,246,0.6)" }}
+                  transition={{ delay: index * 0.1, type: "spring" }}
+                  viewport={{ once: true }}
+                />
+                
+                <GlassCard className="p-6 md:p-8 border border-slate-900/10 bg-white/70 hover:bg-white transition-all duration-300 group hover:shadow-[0_8px_30px_rgba(139,92,246,0.1)] hover:-translate-y-1">
+                  <div className="flex flex-col lg:flex-row lg:items-start justify-between mb-6 gap-4">
+                    <div>
+                      <div className="flex items-center gap-2 mb-3">
+                        <span className={`h-2.5 w-2.5 rounded-full bg-gradient-to-r ${exp.gradient} shadow-lg`} />
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-violet-600/5 border border-slate-900/10 text-slate-700">
+                          {exp.type}
+                        </span>
+                      </div>
+                      <h3 className="font-heading text-xl md:text-2xl font-bold text-foreground group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-violet-600 group-hover:to-cyan-600 transition-all">
+                        {exp.title}
+                      </h3>
+                      <div className="flex flex-wrap items-center gap-4 text-muted-foreground mt-2">
+                        <div className="flex items-center gap-1.5">
+                          <Building2 className="h-4 w-4 text-violet-700" />
+                          <span className="text-sm font-semibold">{exp.company}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <MapPin className="h-4 w-4 text-cyan-700" />
+                          <span className="text-sm">{exp.location}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 text-sm text-cyan-800 bg-cyan-500/10 border border-cyan-500/20 px-4 py-2 rounded-full whitespace-nowrap h-fit shrink-0 backdrop-blur-md">
+                      <Calendar className="h-4 w-4 text-cyan-700" />
+                      <span className="font-medium tracking-wide">{exp.duration}</span>
+                    </div>
+                  </div>
+                  
+                  <ul className="space-y-3">
+                    {exp.description.map((item, i) => (
+                      <motion.li
+                        key={i}
+                        className="flex items-start text-base text-muted-foreground/90 leading-relaxed"
+                        initial={{ opacity: 0, x: -10 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.1 + i * 0.05 }}
+                        viewport={{ once: true }}
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-violet-400 mt-2 mr-3 flex-shrink-0 shadow-[0_0_5px_rgba(139,92,246,0.5)]" />
+                        {item}
+                      </motion.li>
+                    ))}
+                  </ul>
+                </GlassCard>
+              </div>
+            </StaggerItem>
           ))}
-        </ul>
+        </StaggerContainer>
       </div>
     </section>
   );

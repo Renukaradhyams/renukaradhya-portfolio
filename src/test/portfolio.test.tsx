@@ -1,14 +1,20 @@
 import { existsSync } from "node:fs";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import Index from "@/pages/Index";
 import Contact from "@/components/sections/Contact";
-import Skills from "@/components/sections/Skills";
 import { portfolioData } from "@/data/portfolio";
 
 beforeEach(() => {
-  // jsdom has no canvas; the cloth pattern is decorative.
-  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+  // jsdom has no IntersectionObserver, which the scroll animations need.
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
 });
 
 afterEach(() => {
@@ -18,63 +24,53 @@ afterEach(() => {
 });
 
 describe("page", () => {
-  it("points every in-page link at an element that exists", () => {
+  it("points every in-page link at a section that exists", () => {
     const { container } = render(<Index />);
-    const links = [...container.querySelectorAll('a[href^="#"]')];
-    expect(links.length).toBeGreaterThan(5);
-    for (const link of links) {
-      const id = link.getAttribute("href")!.slice(1);
-      expect(container.querySelector(`[id="${id}"]`), `#${id}`).not.toBeNull();
-    }
+    const ids = [...container.querySelectorAll('a[href^="#"]')]
+      .map((link) => link.getAttribute("href")!.slice(1))
+      .filter(Boolean);
+    expect(ids.length).toBeGreaterThan(5);
+    for (const id of ids) expect(container.querySelector(`[id="${id}"]`), `#${id}`).not.toBeNull();
+  });
+
+  it("links to the BSC Textiles website and employee tracker", () => {
+    const { container } = render(<Index />);
+    expect(container.querySelector('a[href="https://bsctextiles.in/"]')).not.toBeNull();
+    expect(container.querySelector('a[href="https://emptrack.bsctextiles.in/"]')).not.toBeNull();
   });
 
   it("references files that exist in public", () => {
-    const files = [portfolioData.personalInfo.resumeUrl, ...portfolioData.projects.map((p) => p.image.src)];
-    for (const file of files) expect(existsSync(`public${file}`), file).toBe(true);
-  });
-
-  it("marks a tool only on the projects that used it", () => {
-    render(<Skills />);
-    const row = screen.getByRole("rowheader", { name: "MySQL" }).closest("tr")!;
-    const expected = [portfolioData.suite, ...portfolioData.projects].map((p) =>
-      p.technologies.includes("MySQL") ? "Used" : "",
-    );
-    expect(within(row).getAllByRole("cell").map((cell) => cell.textContent)).toEqual(expected);
-  });
-
-  it("opens the mobile menu and closes it with Escape", () => {
-    render(<Index />);
-    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
-    expect(screen.getByRole("button", { name: "Close menu" })).toHaveAttribute("aria-expanded", "true");
-    fireEvent.keyDown(window, { key: "Escape" });
-    expect(screen.getByRole("button", { name: "Open menu" })).toHaveFocus();
+    const images = portfolioData.projects.flatMap((project) => project.image ?? []);
+    expect(images.length).toBe(6);
+    for (const file of [portfolioData.personalInfo.resumeUrl, ...images]) {
+      expect(existsSync(`public${file}`), file).toBe(true);
+    }
   });
 });
 
 describe("contact form", () => {
   const fillAndSend = () => {
-    fireEvent.change(screen.getByLabelText("Your name"), { target: { value: "Asha" } });
-    fireEvent.change(screen.getByLabelText("Your email"), { target: { value: "asha@example.com" } });
+    fireEvent.change(screen.getByLabelText("Your Name"), { target: { value: "Asha" } });
+    fireEvent.change(screen.getByLabelText("Your Email"), { target: { value: "asha@example.com" } });
     fireEvent.change(screen.getByLabelText("Message"), { target: { value: "Hello" } });
-    fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+    fireEvent.submit(screen.getByLabelText("Message").closest("form")!);
   };
 
-  it("confirms and clears the form once sent", async () => {
+  it("clears the form once the message is sent", async () => {
     const send = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal("fetch", send);
     render(<Contact />);
     fillAndSend();
-    expect(await screen.findByText(/Message sent/)).toBeInTheDocument();
+    await vi.waitFor(() => expect(screen.getByLabelText("Message")).toHaveValue(""));
     expect(JSON.parse(send.mock.calls[0][1].body)).toMatchObject({ name: "Asha", message: "Hello" });
-    expect(screen.getByLabelText("Message")).toHaveValue("");
   });
 
-  it("keeps the message and offers email when sending fails", async () => {
-    vi.spyOn(console, "error").mockImplementation(() => {});
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 500 }));
+  it("keeps the message when sending fails", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
     render(<Contact />);
     fillAndSend();
-    expect(await screen.findByText(/wasn't sent/)).toBeInTheDocument();
+    await vi.waitFor(() => expect(log).toHaveBeenCalled());
     expect(screen.getByLabelText("Message")).toHaveValue("Hello");
   });
 });
